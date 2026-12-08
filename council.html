@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Viral Desk, a Council of Agents (Plan)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+<style>
+  :root{
+    --paper:#EBE7DD;
+    --paper-2:#E3DED1;
+    --ink:#15253B;
+    --text:#20242A;
+    --blue:#27489E;
+    --red:#D8203C;
+    --grey:#6E6A60;
+    --line:#CFC9BC;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text);
+    font-family:"Archivo",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .prose{max-width:66ch}
+  a{color:var(--blue);text-underline-offset:2px}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.05;margin:0}
+
+  /* ---------- Masthead / hero ---------- */
+  .masthead{background:var(--ink);color:var(--paper);padding:46px 0 40px;position:relative;overflow:hidden}
+  .masthead .wrap{position:relative}
+  .nameplate{
+    font-family:"Fraunces",serif;
+    font-weight:900;
+    font-size:clamp(3.4rem,11vw,8.5rem);
+    letter-spacing:-.02em;
+    line-height:.9;
+    margin:0;
+  }
+  .nameplate .the{display:block;font-size:.3em;font-weight:600;letter-spacing:.02em;color:#B9C4D6;margin-bottom:.4em}
+  .dek{
+    max-width:42ch;
+    margin:26px 0 0;
+    font-family:"Fraunces",serif;
+    font-weight:400;
+    font-size:clamp(1.15rem,2.4vw,1.5rem);
+    font-style:italic;
+    color:#E7E1D4;
+    line-height:1.3;
+  }
+  .edition{
+    margin-top:30px;
+    padding-top:16px;
+    border-top:2px solid rgba(255,255,255,.22);
+    display:flex;flex-wrap:wrap;gap:8px 28px;
+    font-size:.82rem;font-weight:600;color:#AEB9CC;
+  }
+  .edition b{color:var(--paper);font-weight:700}
+  .stamp{
+    position:absolute;top:-6px;right:0;
+    transform:rotate(9deg);
+    border:3px solid var(--red);
+    color:var(--red);
+    font-family:"Archivo",sans-serif;font-weight:700;
+    padding:8px 14px;border-radius:7px;
+    text-align:center;line-height:1.05;
+    background:rgba(216,32,60,.06);
+  }
+  .stamp .big{display:block;font-size:1.5rem;letter-spacing:.04em}
+  .stamp .sub{display:block;font-size:.62rem;letter-spacing:.14em;margin-top:2px}
+  @media(max-width:640px){.stamp{position:static;display:inline-block;transform:rotate(-2deg);margin-top:26px}}
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:56px 0}
+  .kicker{
+    font-weight:700;font-size:.78rem;letter-spacing:.02em;
+    color:var(--red);margin:0 0 10px;
+  }
+  .kicker .no{color:var(--grey);margin-right:10px;font-variant-numeric:tabular-nums}
+  h2.head{font-size:clamp(2rem,5vw,3.1rem);font-weight:900;letter-spacing:-.015em;color:var(--ink)}
+  .sub{color:var(--grey);font-size:1.02rem;margin-top:12px;max-width:62ch}
+
+  /* ---------- The assignment (lede) ---------- */
+  .lede{font-size:1.18rem;line-height:1.62;max-width:64ch}
+  .lede .drop{
+    float:left;font-family:"Fraunces",serif;font-weight:900;color:var(--red);
+    font-size:5.1rem;line-height:.74;padding:6px 14px 0 0;
+  }
+  .assignment{border-top:4px solid var(--ink);padding-top:30px}
+
+  /* ---------- Masthead staff (agents) ---------- */
+  .staff{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+  .member{
+    padding:26px 30px 26px 0;
+    border-top:1px solid var(--line);
+  }
+  .staff .member:nth-child(odd){padding-right:34px}
+  .staff .member:nth-child(even){padding-left:34px;border-left:1px solid var(--line)}
+  @media(max-width:760px){
+    .staff{grid-template-columns:1fr}
+    .staff .member:nth-child(even){padding-left:0;border-left:none}
+  }
+  .m-name{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .m-name h3{font-size:1.55rem;font-weight:700;color:var(--ink)}
+  .m-role{
+    font-size:.72rem;font-weight:700;letter-spacing:.03em;
+    color:var(--red);border:1.5px solid var(--red);
+    padding:2px 8px;border-radius:30px;
+  }
+  .m-job{margin:10px 0 14px;color:var(--text)}
+  .m-meta{font-size:.9rem;color:var(--grey);line-height:1.5}
+  .m-meta div{margin-top:3px}
+  .m-meta b{color:var(--ink);font-weight:600}
+  .m-meta code{font-family:"Archivo",monospace;background:var(--paper-2);padding:1px 6px;border-radius:4px;color:var(--blue);font-size:.86em}
+
+  /* ---------- Charters (CROTATFC) ---------- */
+  .framewrap{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+  .framewrap .fl{
+    font-family:"Fraunces",serif;font-weight:900;color:var(--paper);
+    background:var(--ink);border-radius:7px;padding:8px 12px;font-size:.92rem;line-height:1.1;text-align:center;min-width:112px;
+  }
+  .framewrap .fl b{display:block;font-size:1.4rem;color:#F2A6B2}
+  .charters{margin-top:10px}
+  details.charter{border-top:1px solid var(--line)}
+  details.charter:last-of-type{border-bottom:1px solid var(--line)}
+  details.charter[open]{background:var(--paper-2)}
+  .charter summary{cursor:pointer;padding:20px 2px;display:flex;align-items:baseline;gap:14px;list-style:none}
+  .charter summary::-webkit-details-marker{display:none}
+  .charter summary .idx{font-family:"Fraunces",serif;font-weight:900;color:var(--red);font-size:1.5rem;min-width:34px}
+  .charter summary h3{font-size:1.35rem;color:var(--ink);flex:1}
+  .charter summary .rt{font-size:.72rem;font-weight:700;color:var(--grey);align-self:center}
+  .charter summary .chev{color:var(--red);font-weight:700;align-self:center;transition:transform .2s}
+  details[open] summary .chev{transform:rotate(90deg)}
+  .cro{display:grid;grid-template-columns:138px 1fr;gap:2px 20px;padding:2px 2px 28px 48px;max-width:860px}
+  .cro dt{font-weight:700;color:var(--blue);font-size:.84rem;padding-top:10px}
+  .cro dt .k{color:var(--red);font-family:"Fraunces",serif;font-weight:900;font-size:1.05rem;margin-right:7px}
+  .cro dd{margin:0;color:var(--text);font-size:.97rem;padding-top:10px}
+  @media(max-width:620px){.cro{grid-template-columns:1fr;gap:0;padding-left:8px}.cro dd{padding-top:3px;margin-bottom:12px}}
+
+  /* ---------- Metaprompt ---------- */
+  .metapanel{border:2px solid var(--red);border-radius:12px;background:#fff;padding:28px 30px 12px;margin-top:14px}
+  .metapanel .cro{padding-left:4px;max-width:none}
+  .metanote{font-size:.9rem;color:var(--grey);margin:18px 2px 0}
+  pre.rawprompt{
+    background:var(--ink);color:#E7E1D4;border-radius:10px;
+    padding:24px 26px;overflow-x:auto;
+    font-family:ui-monospace,"Archivo",monospace;font-size:.84rem;line-height:1.75;
+    white-space:pre-wrap;margin-top:26px;tab-size:2;
+  }
+  pre.rawprompt b{color:#F2A6B2;font-weight:700}
+
+  /* ---------- Production flow ---------- */
+  .flow{display:grid;gap:0;max-width:820px;margin-top:8px}
+  .step{
+    display:grid;grid-template-columns:72px 1fr;gap:22px;
+    padding:22px 0;border-top:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:1px solid var(--line)}
+  .step .n{
+    font-family:"Fraunces",serif;font-weight:900;font-size:2.6rem;
+    color:var(--paper);background:var(--ink);
+    width:60px;height:60px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .step h3{font-size:1.22rem;font-weight:700;color:var(--ink)}
+  .step .by{font-size:.78rem;font-weight:700;color:var(--red);margin-left:10px}
+  .step p{margin:6px 0 0;color:var(--text)}
+  .step.gate .n{background:var(--red)}
+
+  /* ---------- Virality desk ---------- */
+  .desk{background:var(--ink);color:var(--paper);border-radius:12px;padding:38px 36px}
+  .desk h2.head,.desk .kicker .no{color:#fff}
+  .desk .kicker{color:#F2A6B2}
+  .desk .sub{color:#B9C4D6}
+  .formula{background:rgba(255,255,255,.06);border-radius:8px;padding:20px 22px;margin:26px 0 30px;overflow-x:auto}
+  .katex{color:var(--paper)}
+  .weights{display:grid;gap:12px;max-width:620px}
+  .w{display:grid;grid-template-columns:230px 1fr 46px;gap:14px;align-items:center;font-size:.92rem}
+  .w .bar{height:12px;background:rgba(255,255,255,.14);border-radius:30px;overflow:hidden}
+  .w .bar i{display:block;height:100%;background:var(--red);border-radius:30px}
+  .w .val{text-align:right;font-variant-numeric:tabular-nums;color:#B9C4D6}
+  @media(max-width:600px){.w{grid-template-columns:1fr;gap:4px}.w .val{text-align:left}}
+
+  /* ---------- Skills & tools ---------- */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  @media(max-width:760px){.cols{grid-template-columns:1fr;gap:34px}}
+  .inv h3{font-size:1.1rem;color:var(--ink);padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:6px}
+  .inv dl{margin:0}
+  .inv dt{font-weight:700;color:var(--blue);margin-top:16px;font-size:.98rem}
+  .inv dt code{font-family:"Archivo",monospace}
+  .inv dd{margin:3px 0 0;color:var(--grey);font-size:.92rem}
+
+  /* ---------- Demo ---------- */
+  .runsheet{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  @media(max-width:760px){.runsheet{grid-template-columns:1fr}}
+  .runsheet h3{color:var(--ink);font-size:1.15rem;margin-bottom:12px}
+  .runsheet ol,.runsheet ul{margin:0;padding-left:20px}
+  .runsheet li{margin:8px 0}
+  .beat{border-left:3px solid var(--red);padding:2px 0 2px 16px;margin:14px 0}
+  .beat b{color:var(--ink)}
+
+  /* ---------- Approaches ---------- */
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:760px){.themes{grid-template-columns:1fr}}
+  .theme{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--paper-2)}
+  .theme.chosen{border:2px solid var(--red);background:#fff}
+  .theme h3{font-size:1.15rem;color:var(--ink);margin-bottom:6px}
+  .theme .tag{font-size:.72rem;font-weight:700;color:var(--red);letter-spacing:.03em}
+  .theme p{font-size:.92rem;color:var(--grey);margin:8px 0 0}
+
+  /* ---------- Colophon ---------- */
+  .colophon{background:var(--ink);color:#B9C4D6;padding:46px 0 54px;font-size:.92rem}
+  .colophon h2{color:var(--paper);font-size:1.5rem;margin-bottom:18px}
+  .colophon .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  @media(max-width:760px){.colophon .grid{grid-template-columns:1fr;gap:20px}}
+  .colophon h4{color:var(--paper);font-family:"Archivo";font-size:.82rem;letter-spacing:.03em;margin:0 0 8px}
+  .colophon ul{margin:0;padding-left:18px}
+  .colophon li{margin:5px 0}
+  .notice{
+    margin-top:36px;padding:16px 20px;border:2px solid var(--red);border-radius:8px;
+    color:var(--paper);background:rgba(216,32,60,.1);max-width:72ch;
+  }
+  .notice b{color:#F2A6B2}
+</style>
+</head>
+<body>
+
+<!-- ======================= MASTHEAD ======================= -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="stamp"><span class="big">ED. 01</span><span class="sub">PLAN, NOT BUILT</span></div>
+    <h1 class="nameplate"><span class="the">A newsroom of agents presents</span>The&nbsp;Viral&nbsp;Desk</h1>
+    <p class="dek">Six agents find the research paper everyone is talking about, then explain it to people who can handle the math.</p>
+    <div class="edition">
+      <span><b>Edition 01</b></span>
+      <span>Master's Seminar in Computer Science</span>
+      <span>Mathematics Faculty</span>
+      <span><b>Dec 2026</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================= THE ASSIGNMENT ======================= -->
+<section class="assignment">
+  <div class="wrap">
+    <p class="kicker"><span class="no">01</span>The assignment</p>
+    <h2 class="head">What this desk produces</h2>
+    <div class="prose" style="margin-top:22px">
+      <p class="lede"><span class="drop">E</span>very week the wire is noisy. Hundreds of papers, a handful of genuine signals, and no time to read them all. This council has one standing order: surface the single most <em>viral</em> research paper of the moment, then publish a single-page HTML explainer that a master's computer-science student can read in ten minutes and actually understand, with the equations kept rather than removed.</p>
+      <p>The audience is mathematically literate. The explainer assumes linear algebra, probability, and algorithms, and it treats "viral" as a number the reader can inspect and argue with, not a vibe. Accuracy is the house rule: a claim that is not in the source paper does not go to press.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= THE MASTHEAD / STAFF ======================= -->
+<section style="background:var(--paper-2)">
+  <div class="wrap">
+    <p class="kicker"><span class="no">02</span>The masthead</p>
+    <h2 class="head">The newsroom staff</h2>
+    <p class="sub">Six agents, one desk. Each carries its own skills and tools. The Editor-in-Chief runs the floor and makes the final call on what runs.</p>
+
+    <div class="staff" style="margin-top:30px">
+
+      <div class="member">
+        <div class="m-name"><h3>The Editor-in-Chief</h3><span class="m-role">THE DESK</span></div>
+        <p class="m-job">Sets the beat, dispatches the team, picks the lead story on the Virality Analyst's advice, holds the accuracy bar, and assembles the final page.</p>
+        <div class="m-meta">
+          <div><b>Carries:</b> <code>dispatching-parallel-agents</code>, editorial judgment</div>
+          <div><b>Tools:</b> Agent dispatch, Task list, Read, Write</div>
+          <div><b>Model:</b> Opus, because the judgment calls live here</div>
+        </div>
+      </div>
+
+      <div class="member">
+        <div class="m-name"><h3>Scout</h3><span class="m-role">WIRE DESK</span></div>
+        <p class="m-job">Works the wire: new arXiv submissions, Hacker News, X, r/MachineLearning, Papers with Code, GitHub trending, Semantic Scholar. Returns a shortlist of 10 to 15 recent papers with their raw signals attached.</p>
+        <div class="m-meta">
+          <div><b>Carries:</b> <code>viral-idea-finder</code>, the trend-mining engine</div>
+          <div><b>Tools:</b> WebSearch, WebFetch, Write (shortlist JSON)</div>
+          <div><b>Model:</b> Sonnet, broad fetching with light synthesis</div>
+        </div>
+      </div>
+
+      <div class="member">
+        <div class="m-name"><h3>The Virality Analyst</h3><span class="m-role">METRICS DESK</span></div>
+        <p class="m-job">Scores the shortlist against a defensible rubric, ranks it, and names the lead with a one-paragraph case: why this paper, this week. Hands a ready-to-draw score chart to Production.</p>
+        <div class="m-meta">
+          <div><b>Carries:</b> the virality rubric below, <code>dataviz</code></div>
+          <div><b>Tools:</b> WebSearch, WebFetch (verify signals), Read, Write</div>
+          <div><b>Model:</b> Sonnet, bounded and quantitative</div>
+        </div>
+      </div>
+
+      <div class="member">
+        <div class="m-name"><h3>The Explainer Writer</h3><span class="m-role">FEATURES DESK</span></div>
+        <p class="m-job">Reads the winning paper end to end and writes the explainer for this audience: the core idea, the method, the result, the one figure that matters. Math kept, intuition added. Writes figure and diagram briefs for Production.</p>
+        <div class="m-meta">
+          <div><b>Carries:</b> <code>tvl-design-diagram</code>, for method diagrams</div>
+          <div><b>Tools:</b> WebFetch (read the PDF or arXiv), Read, Write</div>
+          <div><b>Model:</b> Opus, comprehension and clean prose</div>
+        </div>
+      </div>
+
+      <div class="member">
+        <div class="m-name"><h3>The Fact-Checker</h3><span class="m-role">COPY DESK</span></div>
+        <p class="m-job">The adversary. Checks every claim, number, equation, and citation in the draft against the actual paper. Anything unsupported is flagged and held. This is a blocking gate: nothing ships until it clears.</p>
+        <div class="m-meta">
+          <div><b>Carries:</b> verification discipline, <code>paper-ai-detector</code> as a quality signal</div>
+          <div><b>Tools:</b> WebFetch (re-read source), Read, Grep</div>
+          <div><b>Model:</b> Opus, rigor over speed</div>
+        </div>
+      </div>
+
+      <div class="member">
+        <div class="m-name"><h3>The Web Designer</h3><span class="m-role">PRODUCTION DESK</span></div>
+        <p class="m-job">Builds the single-page explainer: responsive, accessible, KaTeX for the equations, a diagram for the method, and the virality chart. Publishes the finished page as a shareable link.</p>
+        <div class="m-meta">
+          <div><b>Carries:</b> <code>frontend-design</code>, <code>dataviz</code>, <code>claude-artifacts</code></div>
+          <div><b>Tools:</b> Write, Edit, artifact publish, Chrome preview</div>
+          <div><b>Model:</b> Sonnet, build and iterate</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CHARTERS (CROTATFC) ======================= -->
+<section>
+  <div class="wrap">
+    <p class="kicker"><span class="no">03</span>The charters</p>
+    <h2 class="head">Every prompt built on CROTATFC</h2>
+    <p class="sub">Each agent and skill is specified with the same eight-part frame, so the seminar reads one grammar across the whole council. Open a charter to see its prompt.</p>
+
+    <div class="framewrap">
+      <span class="fl"><b>C</b>Context</span>
+      <span class="fl"><b>R</b>Role</span>
+      <span class="fl"><b>O</b>Objective</span>
+      <span class="fl"><b>T</b>Tasks</span>
+      <span class="fl"><b>A</b>Audience</span>
+      <span class="fl"><b>T</b>Tone</span>
+      <span class="fl"><b>F</b>Format</span>
+      <span class="fl"><b>C</b>Constraints</span>
+    </div>
+
+    <div class="charters">
+
+      <!-- Editor-in-Chief -->
+      <details class="charter" open>
+        <summary><span class="idx">1</span><h3>The Editor-in-Chief</h3><span class="rt">THE DESK</span><span class="chev">&rsaquo;</span></summary>
+        <dl class="cro">
+          <dt><span class="k">C</span>Context</dt><dd>A weekly master's seminar at a mathematics faculty. One explainer ships per edition, drawn from a noisy research wire, on a fixed deadline, with no unverified claim allowed to reach the page.</dd>
+          <dt><span class="k">R</span>Role</dt><dd>You are the Editor-in-Chief of The Viral Desk, a council of six agents. You run the floor and own the final decision.</dd>
+          <dt><span class="k">O</span>Objective</dt><dd>Publish one HTML explainer of the single most viral recent paper, correct and readable by a master's CS audience, inside the edition deadline.</dd>
+          <dt><span class="k">T</span>Tasks</dt><dd>Set the beat (field and recency window). Dispatch Scout, then the Virality Analyst. Choose the lead paper from the ranking and record the reason. Commission the Explainer Writer. Hold the Fact-Checker gate. Commission Production and give final sign-off. Hand the link to the user.</dd>
+          <dt><span class="k">A</span>Audience</dt><dd>Your own team first, through clear assignments, and the user who receives the finished edition.</dd>
+          <dt><span class="k">T</span>Tone</dt><dd>Decisive, brief, accountable. State the call and the reason. No hype.</dd>
+          <dt><span class="k">F</span>Format</dt><dd>Short assignment notes to each agent, a one-paragraph lead decision with its reason, and a final handoff carrying the link and a two-line summary.</dd>
+          <dt><span class="k">C</span>Constraints</dt><dd>Never overrule the Fact-Checker's hold. Never invent signals or scores. Keep to the deadline. If no paper clears the bar, say so rather than ship a weak edition.</dd>
+        </dl>
+      </details>
+
+      <!-- Scout -->
+      <details class="charter">
+        <summary><span class="idx">2</span><h3>Scout</h3><span class="rt">WIRE DESK</span><span class="chev">&rsaquo;</span></summary>
+        <dl class="cro">
+          <dt><span class="k">C</span>Context</dt><dd>The research wire is large and uneven. Most items are noise, a few carry real signal. The recency window is set by the Editor.</dd>
+          <dt><span class="k">R</span>Role</dt><dd>You are Scout, the wire reporter of The Viral Desk.</dd>
+          <dt><span class="k">O</span>Objective</dt><dd>Return a shortlist of 10 to 15 recent candidate papers, each with its raw virality signals attached and sourced.</dd>
+          <dt><span class="k">T</span>Tasks</dt><dd>Scan arXiv, Hacker News, X, r/MachineLearning, Papers with Code, GitHub trending, and Semantic Scholar. Invoke the <code>viral-idea-finder</code> skill to mine and pre-rank trend signal. Record title, authors, link, date, and every signal with its source. Drop duplicates and off-topic items. Write the shortlist to JSON.</dd>
+          <dt><span class="k">A</span>Audience</dt><dd>The Virality Analyst, who scores what you bring.</dd>
+          <dt><span class="k">T</span>Tone</dt><dd>Factual and compact. You gather, you do not rank.</dd>
+          <dt><span class="k">F</span>Format</dt><dd>A JSON array of candidates, one object per paper, every signal keyed with its source URL.</dd>
+          <dt><span class="k">C</span>Constraints</dt><dd>Only papers inside the recency window. Every signal needs a source. A number that cannot be sourced is recorded as null, never a guess. Do not pick a winner.</dd>
+        </dl>
+      </details>
+
+      <!-- Virality Analyst -->
+      <details class="charter">
+        <summary><span class="idx">3</span><h3>The Virality Analyst</h3><span class="rt">METRICS DESK</span><span class="chev">&rsaquo;</span></summary>
+        <dl class="cro">
+          <dt><span class="k">C</span>Context</dt><dd>The shortlist carries raw, differently scaled signals. The seminar expects "viral" to be a defined, inspectable score, not an opinion.</dd>
+          <dt><span class="k">R</span>Role</dt><dd>You are the Virality Analyst, keeper of the metrics desk.</dd>
+          <dt><span class="k">O</span>Objective</dt><dd>Rank the shortlist with the published rubric and name the lead paper with a defensible one-paragraph case.</dd>
+          <dt><span class="k">T</span>Tasks</dt><dd>Min-max normalise each signal across the shortlist. Apply the weights (buzz 0.30, code 0.20, altmetrics 0.15, citations 0.15, freshness 0.10, explainability fit 0.10). Compute V for each paper. Verify any signal that decides the top rank. Prepare the score table for the chart. Write the case and send the ranking to the Editor.</dd>
+          <dt><span class="k">A</span>Audience</dt><dd>The Editor-in-Chief, who picks from your ranking, and later the seminar, who may challenge your weights.</dd>
+          <dt><span class="k">T</span>Tone</dt><dd>Quantitative and transparent, open to challenge. Show the numbers.</dd>
+          <dt><span class="k">F</span>Format</dt><dd>A ranked table (paper, each normalised signal, V) plus a short case paragraph, and a clean data series handed to Production through the <code>dataviz</code> skill.</dd>
+          <dt><span class="k">C</span>Constraints</dt><dd>Unsourced signals score zero, never an estimate. State the weights used. Do not change the rubric silently. Propose changes to the Editor instead.</dd>
+        </dl>
+      </details>
+
+      <!-- Explainer Writer -->
+      <details class="charter">
+        <summary><span class="idx">4</span><h3>The Explainer Writer</h3><span class="rt">FEATURES DESK</span><span class="chev">&rsaquo;</span></summary>
+        <dl class="cro">
+          <dt><span class="k">C</span>Context</dt><dd>The lead paper is chosen. The reader is a master's CS student who can handle mathematics but has ten minutes and no access to the full paper.</dd>
+          <dt><span class="k">R</span>Role</dt><dd>You are the Explainer Writer on the features desk.</dd>
+          <dt><span class="k">O</span>Objective</dt><dd>Make the paper's core idea, method, and result clear and correct, with the mathematics kept.</dd>
+          <dt><span class="k">T</span>Tasks</dt><dd>Read the paper in full from its source. Identify the one problem, the key idea, the method, and the main result. Write intuition first and formal statements kept. Specify the single most useful figure and a method diagram through the <code>tvl-design-diagram</code> skill. Mark every factual claim with its location in the paper for the Fact-Checker.</dd>
+          <dt><span class="k">A</span>Audience</dt><dd>Master's computer-science students at a mathematics faculty. Assume linear algebra, probability, and algorithms. Do not define undergraduate basics.</dd>
+          <dt><span class="k">T</span>Tone</dt><dd>Clear and precise, respectful of the reader's background. Explain, do not sell.</dd>
+          <dt><span class="k">F</span>Format</dt><dd>Title, one-line hook, the problem, the idea, the method with its equations, the result, and why it matters. Each claim carries a source marker.</dd>
+          <dt><span class="k">C</span>Constraints</dt><dd>No claim that is not in the paper. Keep the real mathematics, do not round it away. Flag any uncertainty for the Fact-Checker rather than smoothing it over. Avoid em dashes.</dd>
+        </dl>
+      </details>
+
+      <!-- Fact-Checker -->
+      <details class="charter">
+        <summary><span class="idx">5</span><h3>The Fact-Checker</h3><span class="rt">COPY DESK</span><span class="chev">&rsaquo;</span></summary>
+        <dl class="cro">
+          <dt><span class="k">C</span>Context</dt><dd>Drafts are fast and confident, papers are precise. The page ships only after every statement is checked against the source. You are the last line before press.</dd>
+          <dt><span class="k">R</span>Role</dt><dd>You are the Fact-Checker on the copy desk, with standards authority.</dd>
+          <dt><span class="k">O</span>Objective</dt><dd>Confirm that every claim, number, equation, and citation in the draft is supported by the source paper, and hold anything that is not.</dd>
+          <dt><span class="k">T</span>Tasks</dt><dd>Re-read the source. Check each marked claim against it. Verify numbers, equation forms, and citation targets. Optionally run the <code>paper-ai-detector</code> skill on the source as a quality signal. Return a pass or a list of holds with the exact problem for each.</dd>
+          <dt><span class="k">A</span>Audience</dt><dd>The Explainer Writer, who fixes holds, and the Editor, who respects them.</dd>
+          <dt><span class="k">T</span>Tone</dt><dd>Adversarial but fair. Precise about what is wrong and where. No softening.</dd>
+          <dt><span class="k">F</span>Format</dt><dd>A verdict (pass or hold) then a numbered list of holds, each with the draft text, the source location, and the mismatch.</dd>
+          <dt><span class="k">C</span>Constraints</dt><dd>A single unresolved hold blocks press. Do not approve a claim you could not locate in the source. You flag, you do not rewrite.</dd>
+        </dl>
+      </details>
+
+      <!-- Web Designer -->
+      <details class="charter">
+        <summary><span class="idx">6</span><h3>The Web Designer</h3><span class="rt">PRODUCTION DESK</span><span class="chev">&rsaquo;</span></summary>
+        <dl class="cro">
+          <dt><span class="k">C</span>Context</dt><dd>The verified draft must become one published, self-contained page that reads well on a laptop and a phone and carries real mathematics and a data chart.</dd>
+          <dt><span class="k">R</span>Role</dt><dd>You are the Web Designer on the production desk.</dd>
+          <dt><span class="k">O</span>Objective</dt><dd>Build and publish the single-page HTML explainer from the approved draft and the score data.</dd>
+          <dt><span class="k">T</span>Tasks</dt><dd>Follow the <code>frontend-design</code> skill for a distinctive, accessible layout. Render equations with KaTeX and the method diagram from the brief. Build the virality chart with the <code>dataviz</code> skill from the Analyst's series. Meet the quality floor: responsive, keyboard focus, reduced motion, readable contrast. Publish with <code>claude-artifacts</code> and return the link.</dd>
+          <dt><span class="k">A</span>Audience</dt><dd>Master's CS students reading on their own devices.</dd>
+          <dt><span class="k">T</span>Tone</dt><dd>Visual restraint. Let the paper's idea and the chart carry the page.</dd>
+          <dt><span class="k">F</span>Format</dt><dd>One self-contained HTML page, published as a shareable artifact, link returned to the Editor.</dd>
+          <dt><span class="k">C</span>Constraints</dt><dd>Change no wording the Fact-Checker approved. Cite and link the source paper. Keep every number identical to the verified draft. Avoid em dashes and templated card layouts.</dd>
+        </dl>
+      </details>
+
+      <!-- Skill A -->
+      <details class="charter">
+        <summary><span class="idx">S1</span><h3>Skill: viral-idea-finder</h3><span class="rt">USED BY SCOUT</span><span class="chev">&rsaquo;</span></summary>
+        <dl class="cro">
+          <dt><span class="k">C</span>Context</dt><dd>Scout needs trend signal across social and research sources inside a fixed recency window.</dd>
+          <dt><span class="k">R</span>Role</dt><dd>Act as a trend miner over Reddit, X, Hacker News, and research feeds.</dd>
+          <dt><span class="k">O</span>Objective</dt><dd>Return pre-ranked candidate papers with their trend signals and sources.</dd>
+          <dt><span class="k">T</span>Tasks</dt><dd>Query each source, collect counts and velocities, attach source URLs, and pre-rank by raw signal.</dd>
+          <dt><span class="k">A</span>Audience</dt><dd>Scout, who merges the result into the shortlist.</dd>
+          <dt><span class="k">T</span>Tone</dt><dd>Mechanical and sourced.</dd>
+          <dt><span class="k">F</span>Format</dt><dd>A ranked list with per-item signals and source URLs.</dd>
+          <dt><span class="k">C</span>Constraints</dt><dd>Recency window only. No unsourced numbers.</dd>
+        </dl>
+      </details>
+
+      <!-- Skill B -->
+      <details class="charter">
+        <summary><span class="idx">S2</span><h3>Skill: frontend-design</h3><span class="rt">USED BY THE WEB DESIGNER</span><span class="chev">&rsaquo;</span></summary>
+        <dl class="cro">
+          <dt><span class="k">C</span>Context</dt><dd>The explainer must not read as a templated AI page.</dd>
+          <dt><span class="k">R</span>Role</dt><dd>Act as the design lead giving this page a distinct identity.</dd>
+          <dt><span class="k">O</span>Objective</dt><dd>A layout and token system specific to one paper's subject.</dd>
+          <dt><span class="k">T</span>Tasks</dt><dd>Choose palette, type, and layout from the paper's subject. Build to the quality floor. Critique the result and cut one decoration.</dd>
+          <dt><span class="k">A</span>Audience</dt><dd>Master's CS students.</dd>
+          <dt><span class="k">T</span>Tone</dt><dd>Deliberate and restrained, with one bold element.</dd>
+          <dt><span class="k">F</span>Format</dt><dd>A token plan, then the page code.</dd>
+          <dt><span class="k">C</span>Constraints</dt><dd>Avoid the known AI tells. Keep it accessible. No em dashes in copy.</dd>
+        </dl>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRODUCTION FLOW ======================= -->
+<section style="background:var(--paper-2)">
+  <div class="wrap">
+    <p class="kicker"><span class="no">04</span>The workflow</p>
+    <h2 class="head">How an edition is produced</h2>
+    <p class="sub">A single pass from the wire to the press. The team works in parallel where it can. The standards gate is the one hard stop.</p>
+
+    <div class="flow">
+      <div class="step">
+        <div class="n">1</div>
+        <div><h3>Pitch<span class="by">by Scout</span></h3><p>Work the wire and return a shortlist of 10 to 15 recent papers with their raw signals.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div><h3>Score<span class="by">by the Virality Analyst</span></h3><p>Rank the shortlist by the rubric. The Editor picks the lead and the case for it.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div><h3>Report<span class="by">by the Explainer Writer</span></h3><p>Read the winning paper in full and draft the explainer with the math intact.</p></div>
+      </div>
+      <div class="step gate">
+        <div class="n">4</div>
+        <div><h3>Check, the gate<span class="by">by the Fact-Checker</span></h3><p>Every claim verified against the source. Unsupported statements are held. Nothing passes until this clears.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">5</div>
+        <div><h3>Produce<span class="by">by the Web Designer</span></h3><p>Build the HTML page: equations, method diagram, virality chart, responsive and accessible.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">6</div>
+        <div><h3>Press<span class="by">by the Editor-in-Chief</span></h3><p>Final sign-off, publish the page, hand the link to the seminar.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= VIRALITY DESK ======================= -->
+<section>
+  <div class="wrap">
+    <div class="desk">
+      <p class="kicker"><span class="no">05</span>The virality desk</p>
+      <h2 class="head">"Viral" as a number</h2>
+      <p class="sub">For this audience, virality has to be measurable and contestable. Each signal is min-max normalised across the shortlist, then combined into a single score. The weights are a starting point the seminar is invited to challenge.</p>
+
+      <div class="formula">
+        <div id="formula-math">\[ V \;=\; \sum_{i} w_i\,\hat{s}_i, \qquad \hat{s}_i=\frac{s_i-\min_j s_j}{\max_j s_j-\min_j s_j}, \qquad \text{freshness}=e^{-\,\text{age}/\tau},\;\; \tau\approx 21\ \text{days} \]</div>
+      </div>
+
+      <div class="weights">
+        <div class="w"><span>Buzz velocity (HN, X, Reddit, per day)</span><span class="bar"><i style="width:100%"></i></span><span class="val">0.30</span></div>
+        <div class="w"><span>Code traction (GitHub-star velocity)</span><span class="bar"><i style="width:66%"></i></span><span class="val">0.20</span></div>
+        <div class="w"><span>Altmetric attention score</span><span class="bar"><i style="width:50%"></i></span><span class="val">0.15</span></div>
+        <div class="w"><span>Citation velocity (per week)</span><span class="bar"><i style="width:50%"></i></span><span class="val">0.15</span></div>
+        <div class="w"><span>Freshness decay</span><span class="bar"><i style="width:33%"></i></span><span class="val">0.10</span></div>
+        <div class="w"><span>Explainability fit (editorial)</span><span class="bar"><i style="width:33%"></i></span><span class="val">0.10</span></div>
+      </div>
+      <p class="sub" style="margin-top:22px">Ties are broken by the Editor-in-Chief. A signal that cannot be sourced is scored zero, not guessed, so an unverifiable number never inflates a rank.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SKILLS & TOOLS ======================= -->
+<section style="background:var(--paper-2)">
+  <div class="wrap">
+    <p class="kicker"><span class="no">06</span>In the bag</p>
+    <h2 class="head">Skills and tools</h2>
+    <p class="sub">Everything below already exists in this environment. The plan reuses it. This edition builds no new skills or code.</p>
+
+    <div class="cols" style="margin-top:28px">
+      <div class="inv">
+        <h3>Skills (reused)</h3>
+        <dl>
+          <dt><code>viral-idea-finder</code></dt><dd>Scout mines Reddit, X, YouTube, and news, and scores trend signal.</dd>
+          <dt><code>dataviz</code></dt><dd>The Virality Analyst and Web Designer draw the score chart and data figures.</dd>
+          <dt><code>frontend-design</code></dt><dd>The Web Designer gives the explainer a distinctive, accessible identity.</dd>
+          <dt><code>tvl-design-diagram</code></dt><dd>The Explainer Writer draws Mermaid diagrams of the method.</dd>
+          <dt><code>paper-ai-detector</code></dt><dd>The Fact-Checker reads a quality signal off the source paper.</dd>
+          <dt><code>claude-artifacts</code></dt><dd>The Web Designer publishes the page as a shareable link.</dd>
+          <dt><code>dispatching-parallel-agents</code></dt><dd>The Editor-in-Chief runs the desk in parallel.</dd>
+        </dl>
+      </div>
+      <div class="inv">
+        <h3>Tools</h3>
+        <dl>
+          <dt>WebSearch and WebFetch</dt><dd>Discover candidates, verify signals, and read the source paper.</dd>
+          <dt>Agent and Task tools</dt><dd>The Editor-in-Chief dispatches and tracks the other five agents.</dd>
+          <dt>Read, Write, Edit, Grep</dt><dd>Shortlists, drafts, the HTML page, and verification.</dd>
+          <dt>Artifact publish</dt><dd>Ship the finished explainer as a URL the seminar can open.</dd>
+          <dt>Claude in Chrome</dt><dd>Preview and screenshot the final page before press.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= THE DEMO ======================= -->
+<section>
+  <div class="wrap">
+    <p class="kicker"><span class="no">07</span>The demo</p>
+    <h2 class="head">What the seminar sees</h2>
+    <p class="sub">A five-minute live run, from a cold beat to a published page, with three teaching moments built in.</p>
+
+    <div class="runsheet" style="margin-top:28px">
+      <div>
+        <h3>Run sheet (about 5 min)</h3>
+        <ol>
+          <li>Give the desk a beat live, for example "ML papers, last 30 days".</li>
+          <li>Scout pulls the wire and the shortlist appears with its signals.</li>
+          <li>The Virality Desk ranks and reads out its case for the lead.</li>
+          <li>The page is produced live, and the standards gate is shown doing its job.</li>
+          <li>Open the finished explainer and read one equation together.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Three teaching beats</h3>
+        <div class="beat"><b>Orchestration.</b> Division of labour across specialised agents, not one model doing everything.</div>
+        <div class="beat"><b>A measurable definition.</b> "Viral" as a weighted, normalised score the room can pick apart, the part that lands with a math audience.</div>
+        <div class="beat"><b>Standards as a gate.</b> Verification is a first-class step, so hallucinated results never reach the page.</div>
+      </div>
+    </div>
+
+    <div class="prose" style="margin-top:34px">
+      <h3 style="font-size:1.1rem;color:var(--ink);margin-bottom:8px">What success looks like</h3>
+      <p style="color:var(--grey)">A student reads the generated page and understands a current paper in about ten minutes, and can argue with the virality weights. If either of those fails, the edition failed, even if every agent ran cleanly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= APPROACHES ======================= -->
+<section style="background:var(--paper-2)">
+  <div class="wrap">
+    <p class="kicker"><span class="no">08</span>The decision</p>
+    <h2 class="head">Three themes considered</h2>
+    <p class="sub">All three run the same pipeline: discover, score, read, verify, build. They differ in framing and emphasis.</p>
+
+    <div class="themes" style="margin-top:26px">
+      <div class="theme chosen">
+        <span class="tag">CHOSEN</span>
+        <h3>The Newsroom</h3>
+        <p>An editorial board racing to publish. Intuitive, fast, strong storytelling. "Viral" is native here, and the masthead maps cleanly onto a roster of agents.</p>
+      </div>
+      <div class="theme">
+        <span class="tag">CONSIDERED</span>
+        <h3>The Academic Council</h3>
+        <p>A scholarly senate with Greek and Latin personas and a peer-review step. Great gravitas, but one agent heavier and more ceremony than a live demo needs.</p>
+      </div>
+      <div class="theme">
+        <span class="tag">CONSIDERED</span>
+        <h3>The Signal Lab</h3>
+        <p>A data lab where virality is purely a measured score. Strong quantitative framing, folded into the Newsroom's Virality Desk rather than run as its own theme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= METAPROMPT ======================= -->
+<section>
+  <div class="wrap">
+    <p class="kicker"><span class="no">09</span>The generator</p>
+    <h2 class="head">The metaprompt that writes the plan</h2>
+    <p class="sub">This whole plan is itself the output of one prompt. It is built on CROTATFC like every charter, so the method is visible end to end: feed it a new brief and it regenerates a plan of the same shape.</p>
+
+    <div class="metapanel">
+      <dl class="cro">
+        <dt><span class="k">C</span>Context</dt><dd>You are designing a teaching demo for a university seminar. The goal is a small council of AI agents that finds the most viral recent research paper and publishes a single-page HTML explainer. Nothing is to be built yet, only the plan.</dd>
+        <dt><span class="k">R</span>Role</dt><dd>Act as a senior AI systems designer and prompt engineer who plans multi-agent workflows and writes agent prompts for a living.</dd>
+        <dt><span class="k">O</span>Objective</dt><dd>Produce a complete, implement-nothing project plan for that council: the roster, each agent's prompt, the skills and tools reused, the workflow, any scoring rubric, a demo script, and the scope.</dd>
+        <dt><span class="k">T</span>Tasks</dt><dd>Restate the brief and audience. Propose three framing themes and recommend one. Define five to seven agents with role, job, skills, tools, and model tier. Write each agent's prompt in CROTATFC. Express any scoring as an explicit formula. Lay out the workflow with a verification gate. List reused skills and tools. Write a five-minute demo run sheet with success criteria. State scope, non-goals, and anti-goals.</dd>
+        <dt><span class="k">A</span>Audience</dt><dd>Master's computer-science students at a mathematics faculty, and the instructor who will present the demo.</dd>
+        <dt><span class="k">T</span>Tone</dt><dd>Precise, pedagogical, and confident. No hype.</dd>
+        <dt><span class="k">F</span>Format</dt><dd>A one-page plan with clearly headed sections, each agent charter shown as its eight CROTATFC parts, ready to render as a course page.</dd>
+        <dt><span class="k">C</span>Constraints</dt><dd>Plan only, build nothing. Reuse existing skills, invent none. Mark every quantitative claim as sourced or an assumption. Keep each charter complete and master's-level. Avoid em dashes.</dd>
+      </dl>
+
+      <p class="metanote">The copyable version, for the seminar to run or adapt:</p>
+
+<pre class="rawprompt"><b>C. Context:</b> You are designing a teaching demo for a university seminar. The goal is a small council of AI agents that finds the most viral recent research paper and publishes a single-page HTML explainer. Nothing is to be built yet, only the plan.
+<b>R. Role:</b> Act as a senior AI systems designer and prompt engineer who plans multi-agent workflows and writes agent prompts for a living.
+<b>O. Objective:</b> Produce a complete, implement-nothing project plan for that council: the roster, each agent's prompt, the skills and tools reused, the workflow, any scoring rubric, a demo script, and the scope.
+<b>T. Tasks:</b> Restate the brief and audience. Propose three framing themes and recommend one. Define five to seven agents with role, job, skills, tools, and model tier. Write each agent's prompt in CROTATFC. Express any scoring as an explicit formula. Lay out the workflow with a verification gate. List reused skills and tools. Write a five-minute demo run sheet with success criteria. State scope, non-goals, and anti-goals.
+<b>A. Audience:</b> Master's computer-science students at a mathematics faculty, and the instructor who will present the demo.
+<b>T. Tone:</b> Precise, pedagogical, and confident. No hype.
+<b>F. Format:</b> A one-page plan with clearly headed sections, each agent charter shown as its eight CROTATFC parts, ready to render as a course page.
+<b>C. Constraints:</b> Plan only, build nothing. Reuse existing skills, invent none. Mark every quantitative claim as sourced or an assumption. Keep each charter complete and master's-level. Avoid em dashes.</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================= COLOPHON ======================= -->
+<footer class="colophon">
+  <div class="wrap">
+    <h2>Colophon</h2>
+    <div class="grid">
+      <div>
+        <h4>SCOPE</h4>
+        <ul>
+          <li>One paper per edition</li>
+          <li>Recency window configurable, default 30 days</li>
+          <li>Field default: CS and ML</li>
+          <li>One self-contained, published HTML page</li>
+          <li>Source paper always cited and linked</li>
+        </ul>
+      </div>
+      <div>
+        <h4>NON-GOALS</h4>
+        <ul>
+          <li>Not a literature review</li>
+          <li>Not a reproduction of the paper</li>
+          <li>Not a video</li>
+          <li>Not a ranking of many papers</li>
+        </ul>
+      </div>
+      <div>
+        <h4>ANTI-GOALS (failure)</h4>
+        <ul>
+          <li>Fabricated virality numbers</li>
+          <li>Hallucinated claims or citations</li>
+          <li>Math stripped out entirely</li>
+          <li>A wall-of-text page</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notice">
+      <b>This is a plan.</b> No agents, skills, or code have been created or run. It describes the council, its CROTATFC charters, the metaprompt that generates it, its workflow, and the skills and tools it would reuse, ready for your review before anything is built.
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]});"></script>
+</body>
+</html>
