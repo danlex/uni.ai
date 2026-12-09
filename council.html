@@ -53,20 +53,21 @@
   /* ---------- Hero ---------- */
   .masthead{background:var(--ink);color:#fff;padding:clamp(56px,9vw,100px) 0 clamp(52px,8vw,88px);position:relative;overflow:hidden}
   .masthead .wrap{position:relative}
-  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,6vw,68px);align-items:center}
-  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,64px);align-items:start;margin-top:clamp(30px,4vw,46px)}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}}
 
-  .eyebrow{font-weight:500;font-size:clamp(13px,1.5vw,15px);letter-spacing:0;color:var(--blue-soft);margin:0 0 20px}
+  .eyebrow{font-weight:500;font-size:clamp(13px,1.5vw,15px);letter-spacing:0;color:var(--blue-soft);margin:0 0 18px}
   .nameplate{
     font-weight:600;
-    font-size:clamp(42px,7.4vw,76px);
-    letter-spacing:-.035em;
-    line-height:1.0;
+    font-size:clamp(42px,7.6vw,90px);
+    letter-spacing:-.04em;
+    line-height:0.98;
     margin:0;
+    max-width:18ch;
   }
   .dek{
-    max-width:40ch;
-    margin:24px 0 0;
+    max-width:42ch;
+    margin:0;
     font-weight:400;
     font-size:clamp(17px,2vw,20px);
     color:var(--on-dark-soft);
@@ -80,6 +81,10 @@
     font-size:.82rem;font-weight:500;color:var(--on-dark-soft);
   }
   .edition b{color:#fff;font-weight:600}
+  .qr{display:flex;align-items:center;gap:16px;margin-top:28px}
+  .qr img{width:104px;height:104px;background:#fff;border-radius:14px;padding:9px;display:block;flex:none}
+  .qr b{display:block;color:#fff;font-size:.92rem;font-weight:600}
+  .qr span{display:block;color:var(--on-dark-soft);font-size:.82rem;margin-top:3px}
 
   /* the readout panel is the hero's point: this desk treats "viral" as a number */
   .readout{background:var(--dark-elev);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:clamp(24px,3vw,30px)}
@@ -289,16 +294,20 @@
 
 <header class="masthead">
   <div class="wrap">
+    <p class="eyebrow">The Viral Desk, a newsroom of agents</p>
+    <h1 class="nameplate">AI Agent Team in Claude&nbsp;Code</h1>
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">The Viral Desk, a newsroom of agents</p>
-        <h1 class="nameplate">AI Agent Council</h1>
         <p class="dek">Six agents find the research paper everyone is arguing about, then explain it to people who can handle the math.</p>
         <div class="edition">
           <span><b>Master's seminar</b></span>
           <span>Computer Science</span>
           <span>Mathematics Faculty</span>
           <span><b>Dec 2026</b></span>
+        </div>
+        <div class="qr">
+          <img src="img/qr-council.svg" width="104" height="104" alt="QR code linking to this course page">
+          <div><b>Open on your phone</b><span>Scan for the live course page.</span></div>
         </div>
       </div>
       <aside class="readout" aria-label="How the desk scores virality">
