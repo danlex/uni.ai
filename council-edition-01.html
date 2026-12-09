@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Viral Desk · Edition 01 — Freehand (arXiv:2612.02442)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+<style>
+  :root{
+    --paper:#ffffff;--paper-2:#f7f7f7;--strong:#eef0f3;
+    --ink:#0a0b0d;--dark-elev:#16181c;--text:#5b616e;
+    --blue:#0052ff;--blue-soft:#7aa2ff;--grey:#7c828a;--line:#dee1e6;
+    --on-dark-soft:#a8acb3;--up:#05b169;
+    --maxw:860px;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);
+    font-family:"Inter",-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:var(--blue)}
+  h1,h2,h3{font-family:"Inter",sans-serif;color:var(--ink);line-height:1.12;margin:0}
+  code,.mono{font-family:var(--mono)}
+
+  /* hero */
+  .hero{background:var(--ink);color:#fff;padding:clamp(56px,9vw,92px) 0 clamp(44px,7vw,72px)}
+  .eyebrow{font-size:.82rem;font-weight:600;color:var(--blue-soft);margin:0 0 18px}
+  .hero h1{font-weight:600;font-size:clamp(30px,5.2vw,52px);letter-spacing:-.03em;line-height:1.05;color:#fff}
+  .hero .dek{max-width:48ch;margin:22px 0 0;font-size:clamp(17px,2vw,20px);color:var(--on-dark-soft)}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:30px;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.2);
+    border-radius:100px;padding:7px 14px;font-size:.8rem;color:#fff}
+  .chip.solid{background:var(--blue);border-color:var(--blue)}
+  .chip .mono{font-family:var(--mono);font-weight:500}
+  .authors{margin-top:18px;font-size:.84rem;color:var(--on-dark-soft);max-width:70ch}
+
+  /* sections */
+  section{padding:clamp(44px,7vw,72px) 0}
+  section.alt{background:var(--paper-2)}
+  .kicker{font-size:.8rem;font-weight:600;color:var(--blue);margin:0 0 12px}
+  h2{font-size:clamp(24px,3.6vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+  .lead{font-size:1.14rem;color:#2b2f36;max-width:64ch;margin-top:16px}
+  p{max-width:64ch}
+  .rule{display:inline-block;background:var(--strong);border-radius:12px;padding:16px 20px;margin:18px 0;font-size:1.05rem;color:var(--ink);max-width:62ch}
+  .rule b{color:var(--blue)}
+
+  /* stat tiles */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+  section.alt .stat{background:#fff}
+  .stat .big{font-family:var(--mono);font-weight:700;font-size:1.9rem;color:var(--ink);letter-spacing:-.02em}
+  .stat .lab{font-size:.82rem;color:var(--grey);margin-top:6px}
+
+  /* chart */
+  .chartcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:28px}
+  .chartcard figcaption{font-size:.82rem;color:var(--grey);margin-top:14px}
+  .schematic-tag{display:inline-block;background:var(--strong);color:var(--text);border-radius:100px;
+    padding:3px 10px;font-size:.68rem;font-weight:600;letter-spacing:.03em;margin-bottom:12px}
+  svg .axis{stroke:var(--line);stroke-width:1.5}
+  svg .hand{stroke:var(--grey);stroke-width:3;fill:none}
+  svg .free{stroke:var(--blue);stroke-width:3;fill:none}
+  svg .lbl{font:600 13px "Inter";fill:var(--ink)}
+  svg .ax{font:500 12px "Inter";fill:var(--grey)}
+  svg .star{fill:var(--blue)}
+
+  /* formula */
+  .math{background:var(--ink);color:#fff;border-radius:20px;padding:26px 28px;margin-top:24px;overflow-x:auto}
+  .math .katex{color:#fff}
+  .math .note{font-size:.82rem;color:var(--on-dark-soft);margin-top:14px;max-width:60ch}
+
+  /* list */
+  ul.clean{list-style:none;padding:0;margin:20px 0 0;max-width:64ch}
+  ul.clean li{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+  ul.clean li:last-child{border-bottom:1px solid var(--line)}
+  ul.clean .m{font-family:var(--mono);color:var(--blue);font-weight:600;min-width:74px}
+
+  /* provenance */
+  .prov{background:var(--dark-elev);color:var(--on-dark-soft);border-radius:20px;padding:24px 26px;margin-top:22px;font-size:.9rem;max-width:72ch}
+  .prov b{color:#fff}
+  .prov a{color:var(--blue-soft)}
+
+  footer{background:var(--ink);color:var(--on-dark-soft);padding:48px 0;font-size:.88rem}
+  footer a{color:var(--blue-soft)}
+  footer .back{display:inline-block;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">The Viral Desk · Edition 01 · 9 Dec 2026</p>
+    <h1>When the best agent harness is the one that decides the least</h1>
+    <p class="dek">A read of <i>Freehand: The Bitter Lesson Comes to Agent Harnesses</i>, for people who build and study these systems.</p>
+    <div class="meta">
+      <a class="chip" href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">arXiv:<span class="mono">2612.02442</span></a>
+      <span class="chip">cs.AI · 1 Dec 2026</span>
+      <span class="chip solid">Picked by virality · <span class="mono">111</span> HF upvotes</span>
+    </div>
+    <p class="authors">Zezi Zeng, Yuke Zhao, Muzhao Tian, Yifan Yang, Qi Dai, Bei Liu, Kai Qiu, Bohan Zhuang, Jihua Zhu, Chong Luo.</p>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">The problem</p>
+    <h2>A harness decides a lot before the model sees the task</h2>
+    <p class="lead">An agent harness is the scaffolding around a language model: the system prompt that dictates the approach, the tool suite and timeouts that fix how it acts, and the threshold-based compaction that decides what it remembers.</p>
+    <p>The paper's claim is that these presets are a crutch. They lift a weaker model that would otherwise flounder, but they fence in a frontier model that could do better if left to choose for itself. The scaffolding that helps at one capability level becomes a tax at the next.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">The idea</p>
+    <h2>Freehand: give the model a shell, a memory, and a meter</h2>
+    <p class="lead">Freehand is a harness built on a single rule. Instead of pre-deciding the workflow, it hands the model three things and steps back.</p>
+    <div class="rule">Give the model a shell, its own memory, and a usage meter, then let it make the remaining decisions. <b>The best harness is the one that decides the least as models get stronger.</b></div>
+    <p>No fixed tool suite, no imposed timeouts, no compaction threshold chosen in advance. The model manages its own context and spends against a budget it can see.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">The analogy</p>
+    <h2>Why "the Bitter Lesson"</h2>
+    <p class="lead">The title points at Rich Sutton's 2019 essay. Its thesis: across decades of AI, hand-built human knowledge gives an early lead, but general methods that scale with computation win in the long run, and the hand-built parts eventually have to be torn out.</p>
+    <p>The authors argue the same pattern has now reached the harness itself. The clever, hand-engineered scaffolding around an agent is the human knowledge of this story. As models scale, a general method, letting the model decide, overtakes it. The harness is the next thing the Bitter Lesson comes for.</p>
+    <div class="math">
+      <div id="f1">\[ v(m) \;=\; \text{perf}\big(\text{hand-built harness},\, m\big) \;-\; \text{perf}\big(\text{Freehand},\, m\big) \]</div>
+      <p class="note">A framing, not a formula from the paper. Writing v(m) for the net edge a fixed hand-built harness has at model capability m, the paper's results read as v(m) &gt; 0 for weaker models and v(m) &lt; 0 for frontier ones. So there is a crossover m* where v(m*) = 0, past which deciding less wins.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">The evidence</p>
+    <h2>What the numbers say</h2>
+    <p class="lead">All figures below are from the paper's abstract (arXiv:2612.02442). Detailed per-domain tables were not read for this edition.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="big">11/11</div><div class="lab">settings won, across 5 domains and 3 frontier model families</div></div>
+      <div class="stat"><div class="big">+5.1</div><div class="lab">points average gain over each model's first-party harness</div></div>
+      <div class="stat"><div class="big">−49%</div><div class="lab">cost versus those first-party harnesses</div></div>
+      <div class="stat"><div class="big">17–62%</div><div class="lab">longer that rival harnesses took in a controlled rerun</div></div>
+    </div>
+
+    <ul class="clean">
+      <li><span class="m">beats</span><span>the first-party harness of every model tried: Codex, Claude Code, and Gemini CLI.</span></li>
+      <li><span class="m">beats</span><span>OpenCode, Pi, the DeepSeek Harness, and a bash-only harness with a fixed workflow and timeouts.</span></li>
+      <li><span class="m">flips</span><span>with lower-tier models the first-party harnesses win again, which is the whole point.</span></li>
+    </ul>
+
+    <figure class="chartcard">
+      <span class="schematic-tag">SCHEMATIC · illustrates the paper's qualitative claim, not measured data</span>
+      <svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Schematic of two performance curves crossing as model capability increases">
+        <line class="axis" x1="60" y1="250" x2="610" y2="250"/>
+        <line class="axis" x1="60" y1="40" x2="60" y2="250"/>
+        <text class="ax" x="60" y="275">weaker models</text>
+        <text class="ax" x="500" y="275">frontier models</text>
+        <text class="ax" x="16" y="150" transform="rotate(-90 16 150)">task performance</text>
+        <!-- hand-built: high early, plateaus -->
+        <path class="hand" d="M60,150 C180,95 300,85 610,120"/>
+        <!-- freehand: low early, rises past -->
+        <path class="free" d="M60,235 C240,210 360,120 610,55"/>
+        <!-- crossover -->
+        <circle class="star" cx="360" cy="123" r="5"/>
+        <text class="lbl" x="330" y="112">m*</text>
+        <text class="lbl" x="150" y="80" fill="#7c828a">hand-built harness</text>
+        <text class="lbl" x="470" y="70" fill="#0052ff">Freehand</text>
+      </svg>
+      <figcaption>Below the crossover m*, the hand-built harness leads. Above it, letting the model decide wins. The paper reports both sides of this crossover; the curve shapes are illustrative.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Why it matters</p>
+    <h2>A moving target, not a verdict</h2>
+    <p class="lead">The result is not "scaffolding is bad." It is that the value of scaffolding has a sign, and that sign depends on how capable the model is.</p>
+    <p>For anyone designing agent systems, that reframes the engineering question. The work shifts from encoding a good workflow to deciding how much to encode at all, and to noticing when a model has crossed the threshold where your careful harness has quietly become a ceiling. The same scaffolding, unchanged, can be an asset on Monday's model and a liability on the next release.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">Provenance and limits</p>
+    <h2>What this edition stands behind</h2>
+    <div class="prov">
+      <p><b>Source.</b> <i>Freehand: The Bitter Lesson Comes to Agent Harnesses</i>, Zeng et al., <a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener">arXiv:2612.02442</a>, cs.AI, submitted 1 Dec 2026. Every quantitative claim here comes from that abstract.</p>
+      <p style="margin-bottom:0"><b>Virality signal.</b> 111 upvotes on Hugging Face Daily Papers (read 9 Dec 2026), the one sourced buzz number. No Hacker News or GitHub figure was confirmed for this paper, so none is claimed. <b>Not read:</b> the full paper, its per-domain tables, and its experimental setup. The crossover plot is a schematic of the paper's qualitative claim, not its data. Sutton's "Bitter Lesson" is cited as the paper's own analogy.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Produced by <b>The Viral Desk</b> pipeline on 9 Dec 2026: discover, score, read, verify, build.
+    <br><a class="back" href="council.html">← The plan behind this edition</a>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]});"></script>
+</body>
+</html>
