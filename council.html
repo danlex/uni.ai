@@ -130,6 +130,10 @@
     background:var(--ink);border-radius:7px;padding:8px 12px;font-size:.92rem;line-height:1.1;text-align:center;min-width:112px;
   }
   .framewrap .fl b{display:block;font-size:1.4rem;color:#F2A6B2}
+  .framewrap .fl.ext{background:var(--blue)}
+  .framewrap .fl.ext b{color:#CFE0FF}
+  .cro code{font-family:ui-monospace,monospace;color:var(--blue);font-size:.9em}
+  .cro dt.ext .k{color:var(--blue)}
   .charters{margin-top:10px}
   details.charter{border-top:1px solid var(--line)}
   details.charter:last-of-type{border-bottom:1px solid var(--line)}
@@ -371,7 +375,7 @@
   <div class="wrap">
     <p class="kicker"><span class="no">03</span>The charters</p>
     <h2 class="head">Every prompt built on CROTATFC</h2>
-    <p class="sub">Each agent and skill is specified with the same eight-part frame, so the seminar reads one grammar across the whole council. Open a charter to see its prompt.</p>
+    <p class="sub">Each agent and skill is specified with the same eight-part frame, so the seminar reads one grammar across the whole council. Agents add one line, SKILLS, naming the skills they load. Open a charter to see its prompt.</p>
 
     <div class="framewrap">
       <span class="fl"><b>C</b>Context</span>
@@ -382,6 +386,7 @@
       <span class="fl"><b>T</b>Tone</span>
       <span class="fl"><b>F</b>Format</span>
       <span class="fl"><b>C</b>Constraints</span>
+      <span class="fl ext"><b>+</b>Skills</span>
     </div>
 
     <div class="charters">
@@ -398,6 +403,7 @@
           <dt><span class="k">T</span>Tone</dt><dd>Decisive, brief, accountable. State the call and the reason. No hype.</dd>
           <dt><span class="k">F</span>Format</dt><dd>Short assignment notes to each agent, a one-paragraph lead decision with its reason, and a final handoff carrying the link and a two-line summary.</dd>
           <dt><span class="k">C</span>Constraints</dt><dd>Never overrule the Fact-Checker's hold. Never invent signals or scores. Keep to the deadline. If no paper clears the bar, say so rather than ship a weak edition.</dd>
+          <dt class="ext"><span class="k">S</span>Skills</dt><dd><code>dispatching-parallel-agents</code></dd>
         </dl>
       </details>
 
@@ -413,6 +419,7 @@
           <dt><span class="k">T</span>Tone</dt><dd>Factual and compact. You gather, you do not rank.</dd>
           <dt><span class="k">F</span>Format</dt><dd>A JSON array of candidates, one object per paper, every signal keyed with its source URL.</dd>
           <dt><span class="k">C</span>Constraints</dt><dd>Only papers inside the recency window. Every signal needs a source. A number that cannot be sourced is recorded as null, never a guess. Do not pick a winner.</dd>
+          <dt class="ext"><span class="k">S</span>Skills</dt><dd><code>viral-idea-finder</code></dd>
         </dl>
       </details>
 
@@ -428,6 +435,7 @@
           <dt><span class="k">T</span>Tone</dt><dd>Quantitative and transparent, open to challenge. Show the numbers.</dd>
           <dt><span class="k">F</span>Format</dt><dd>A ranked table (paper, each normalised signal, V) plus a short case paragraph, and a clean data series handed to Production through the <code>dataviz</code> skill.</dd>
           <dt><span class="k">C</span>Constraints</dt><dd>Unsourced signals score zero, never an estimate. State the weights used. Do not change the rubric silently. Propose changes to the Editor instead.</dd>
+          <dt class="ext"><span class="k">S</span>Skills</dt><dd><code>dataviz</code></dd>
         </dl>
       </details>
 
@@ -443,6 +451,7 @@
           <dt><span class="k">T</span>Tone</dt><dd>Clear and precise, respectful of the reader's background. Explain, do not sell.</dd>
           <dt><span class="k">F</span>Format</dt><dd>Title, one-line hook, the problem, the idea, the method with its equations, the result, and why it matters. Each claim carries a source marker.</dd>
           <dt><span class="k">C</span>Constraints</dt><dd>No claim that is not in the paper. Keep the real mathematics, do not round it away. Flag any uncertainty for the Fact-Checker rather than smoothing it over. Avoid em dashes.</dd>
+          <dt class="ext"><span class="k">S</span>Skills</dt><dd><code>tvl-design-diagram</code></dd>
         </dl>
       </details>
 
@@ -458,6 +467,7 @@
           <dt><span class="k">T</span>Tone</dt><dd>Adversarial but fair. Precise about what is wrong and where. No softening.</dd>
           <dt><span class="k">F</span>Format</dt><dd>A verdict (pass or hold) then a numbered list of holds, each with the draft text, the source location, and the mismatch.</dd>
           <dt><span class="k">C</span>Constraints</dt><dd>A single unresolved hold blocks press. Do not approve a claim you could not locate in the source. You flag, you do not rewrite.</dd>
+          <dt class="ext"><span class="k">S</span>Skills</dt><dd><code>paper-ai-detector</code></dd>
         </dl>
       </details>
 
@@ -473,6 +483,7 @@
           <dt><span class="k">T</span>Tone</dt><dd>Visual restraint. Let the paper's idea and the chart carry the page.</dd>
           <dt><span class="k">F</span>Format</dt><dd>One self-contained HTML page, published as a shareable artifact, link returned to the Editor.</dd>
           <dt><span class="k">C</span>Constraints</dt><dd>Change no wording the Fact-Checker approved. Cite and link the source paper. Keep every number identical to the verified draft. Avoid em dashes and templated card layouts.</dd>
+          <dt class="ext"><span class="k">S</span>Skills</dt><dd><code>frontend-design</code>, <code>dataviz</code>, <code>claude-artifacts</code></dd>
         </dl>
       </details>
 
@@ -707,7 +718,7 @@
     <div class="anatomy">
     <p class="kicker"><span class="no">10</span>From prompt to file</p>
     <h2 class="head">The anatomy of an agent</h2>
-    <p class="sub">A charter is not special machinery. In Claude Code an agent is one Markdown file and a skill is one folder. The body of an agent file is exactly the CROTATFC prompt from above; the frontmatter on top tells Claude when to call it, which tools it may use, and which model to run.</p>
+    <p class="sub">A charter is not special machinery. In Claude Code an agent is one Markdown file and a skill is one folder. The body of an agent file is exactly the CROTATFC prompt from above; the frontmatter on top tells Claude when to call it, which tools it may use, and which model to run. The agent also names the skills it loads, and a skill file uses the very same CROTATFC frame in its body.</p>
 
     <div class="filegrid">
       <div class="file">
@@ -731,7 +742,8 @@ You are Scout, the wire reporter of The Viral Desk.
 <i>T.</i> Tone: factual and compact.
 <i>F.</i> Format: a JSON array, one object per paper, signals keyed by source.
 <i>C.</i> Constraints: only papers in the window; every signal sourced;
-   do not pick a winner.</pre>
+   do not pick a winner.
+<i>S.</i> Skills: loads the viral-idea-finder skill at task start.</pre>
       </div>
       <div class="file">
         <div class="path"><b>.claude/skills/viral-idea-finder/</b>SKILL.md</div>
@@ -744,13 +756,16 @@ You are Scout, the wire reporter of The Viral Desk.
 
 # Viral Idea Finder
 
-Query each source, collect counts and velocities, attach source
-URLs, and return a pre-ranked list of candidates.
-
-## Steps
-1. Pull recent items from each source inside the recency window.
-2. Normalise the raw signal and score it.
-3. Return the ranked list with every number sourced.
+<i>C.</i> Context: the desk needs trend signal across social and research
+   sources inside a recency window.
+<i>R.</i> Role: act as a trend miner over Reddit, X, Hacker News and feeds.
+<i>O.</i> Objective: return pre-ranked candidate papers with sourced signals.
+<i>T.</i> Tasks: query each source; collect counts and velocities; attach
+   source URLs; pre-rank by raw signal.
+<i>A.</i> Audience: Scout, who merges the result into the shortlist.
+<i>T.</i> Tone: mechanical and sourced.
+<i>F.</i> Format: a ranked list, per item signals and source URLs.
+<i>C.</i> Constraints: recency window only; no unsourced numbers.
 
 Bundled beside this file (optional):
    scripts/      helper code the skill can run
