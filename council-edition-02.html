@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Viral Desk · Edition 02 — Muon vs SGD (arXiv:2611.41906)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
+<style>
+  :root{
+    --paper:#ffffff;--paper-2:#f7f7f7;--strong:#eef0f3;
+    --ink:#0a0b0d;--dark-elev:#16181c;--text:#5b616e;
+    --blue:#0052ff;--blue-soft:#7aa2ff;--grey:#7c828a;--line:#dee1e6;
+    --on-dark-soft:#a8acb3;--up:#05b169;
+    --maxw:860px;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);
+    font-family:"Inter",-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  a{color:var(--blue)}
+  h1,h2,h3{font-family:"Inter",sans-serif;color:var(--ink);line-height:1.12;margin:0}
+  code,.mono{font-family:var(--mono)}
+
+  .hero{background:var(--ink);color:#fff;padding:clamp(56px,9vw,92px) 0 clamp(44px,7vw,72px)}
+  .eyebrow{font-size:.82rem;font-weight:600;color:var(--blue-soft);margin:0 0 18px}
+  .hero h1{font-weight:600;font-size:clamp(30px,5.2vw,52px);letter-spacing:-.03em;line-height:1.05;color:#fff}
+  .hero .dek{max-width:50ch;margin:22px 0 0;font-size:clamp(17px,2vw,20px);color:var(--on-dark-soft)}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:30px;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.2);
+    border-radius:100px;padding:7px 14px;font-size:.8rem;color:#fff}
+  .chip.solid{background:var(--blue);border-color:var(--blue)}
+  .chip .mono{font-family:var(--mono);font-weight:500}
+  .authors{margin-top:18px;font-size:.84rem;color:var(--on-dark-soft);max-width:70ch}
+
+  section{padding:clamp(44px,7vw,72px) 0}
+  section.alt{background:var(--paper-2)}
+  .kicker{font-size:.8rem;font-weight:600;color:var(--blue);margin:0 0 12px}
+  h2{font-size:clamp(24px,3.6vw,34px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+  .lead{font-size:1.14rem;color:#2b2f36;max-width:64ch;margin-top:16px}
+  p{max-width:64ch}
+  .rule{display:inline-block;background:var(--strong);border-radius:12px;padding:16px 20px;margin:18px 0;font-size:1.05rem;color:var(--ink);max-width:62ch}
+  .rule b{color:var(--blue)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+  .stat .big{font-family:var(--mono);font-weight:700;font-size:1.6rem;color:var(--ink);letter-spacing:-.02em}
+  .stat .lab{font-size:.82rem;color:var(--grey);margin-top:6px}
+
+  .math{background:var(--ink);color:#fff;border-radius:20px;padding:26px 28px;margin-top:24px;overflow-x:auto}
+  .math .katex{color:#fff}
+  .math .note{font-size:.82rem;color:var(--on-dark-soft);margin-top:14px;max-width:62ch}
+  .math .cap{font-size:.78rem;font-weight:600;color:var(--blue-soft);margin:0 0 10px;letter-spacing:.02em}
+
+  .chartcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:28px}
+  .chartcard figcaption{font-size:.82rem;color:var(--grey);margin-top:14px}
+  .schematic-tag{display:inline-block;background:var(--strong);color:var(--text);border-radius:100px;
+    padding:3px 10px;font-size:.68rem;font-weight:600;letter-spacing:.03em;margin-bottom:12px}
+  svg .axis{stroke:var(--line);stroke-width:1.5}
+  svg .muon{stroke:var(--blue);stroke-width:3;fill:none}
+  svg .sgd{stroke:var(--grey);stroke-width:3;fill:none;stroke-dasharray:6 5}
+  svg .lbl{font:600 13px "Inter"}
+  svg .ax{font:500 12px "Inter";fill:var(--grey)}
+
+  ul.clean{list-style:none;padding:0;margin:20px 0 0;max-width:64ch}
+  ul.clean li{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+  ul.clean li:last-child{border-bottom:1px solid var(--line)}
+  ul.clean .m{font-family:var(--mono);color:var(--blue);font-weight:600;min-width:92px}
+
+  .prov{background:var(--dark-elev);color:var(--on-dark-soft);border-radius:20px;padding:24px 26px;margin-top:22px;font-size:.9rem;max-width:72ch}
+  .prov b{color:#fff}
+  .prov a{color:var(--blue-soft)}
+
+  footer{background:var(--ink);color:var(--on-dark-soft);padding:48px 0;font-size:.88rem}
+  footer a{color:var(--blue-soft)}
+  footer .back{display:inline-block;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">The Viral Desk · Edition 02 · 9 Dec 2026</p>
+    <h1>Why Muon beats SGD, and exactly when it does not</h1>
+    <p class="dek">A read of <i>When and Why Muon Wins: A Complexity-Theoretic Separation from SGD</i>, for readers comfortable with norms and noise.</p>
+    <div class="meta">
+      <a class="chip" href="https://arxiv.org/abs/2611.41906" target="_blank" rel="noopener">arXiv:<span class="mono">2611.41906</span></a>
+      <span class="chip">cs.LG · 30 Nov 2026</span>
+      <span class="chip solid">Trending · arXiv AI digests, early Dec 2026</span>
+    </div>
+    <p class="authors">Hongyi Tao, Dingzhi Yu, Difan Zou, Lijun Zhang.</p>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">The question</p>
+    <h2>Is Muon's edge real, or just tuning?</h2>
+    <p class="lead">Matrix-sign optimizers like Muon have been beating SGD in large-language-model pretraining. The paper asks whether that is a genuine, provable advantage or an artefact of hyperparameters, and it answers with complexity theory rather than benchmarks alone.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">The twist</p>
+    <h2>In the usual setting, SGD cannot be beaten</h2>
+    <p class="lead">The starting point is uncomfortable for the Muon camp: under classical Euclidean smoothness and finite-variance noise, SGD is already minimax optimal. No optimizer can do better in the worst case there.</p>
+    <div class="rule">If SGD is optimal under the standard assumptions, then any real separation has to come from <b>changing the geometry</b>, not from a cleverer step.</div>
+    <p>So the authors change what "smooth" and "stationary" even mean. Smoothness is measured in the operator norm, and stationarity in the nuclear norm, so the analysis matches the matrix structure of a neural network's weight matrices instead of flattening them into a vector.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">The mechanism</p>
+    <h2>Noise that lives in a few directions</h2>
+    <p class="lead">Once the geometry is matrix-aware, the separation is driven by how the gradient noise is shaped. The paper bounds the stochastic-gradient noise covariance by a PSD matrix, and measures how concentrated it is.</p>
+    <div class="math">
+      <p class="cap">SPECTRAL CONCENTRATION OF THE NOISE</p>
+      <div>\[ \chi(\Sigma) \;=\; \frac{m\,\lVert \Sigma \rVert_F^{2}}{\lVert \Sigma \rVert_{*}^{2}} \;\in\; [\,1,\; m\,] \]</div>
+      <p class="note">Here m is the smaller matrix dimension. χ(Σ) = 1 when the noise is isotropic (spread evenly across directions) and reaches m when it piles into a few directions. All of this is stated in the paper's abstract.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">The result</p>
+    <h2>Matching bounds, and a dimension penalty for SGD</h2>
+    <p class="lead">The authors prove matching upper and lower complexity bounds for all three methods, so the comparison is tight, not just an upper-bound gap.</p>
+    <ul class="clean">
+      <li><span class="m">Muon</span><span>matching upper and lower bounds with no explicit dimension factor.</span></li>
+      <li><span class="m">SGD / SGDM</span><span>an order-<span class="mono">m</span> slowdown in the deterministic term and an order-<span class="mono">m·χ(Σ)</span> slowdown in the stochastic term.</span></li>
+    </ul>
+    <div class="math">
+      <p class="cap">HOW MUCH FASTER MUON IS</p>
+      <div>\[ \text{speedup} \;=\; \Theta(m)\ \text{(isotropic noise)} \;\longrightarrow\; \Theta(m^{2})\ \text{(spectrally concentrated noise)} \]</div>
+      <p class="note">Euclidean updates pay for the dimension; the matrix-sign geometry does not. As the noise concentrates, χ(Σ) grows toward m and the gap widens from a factor of m to a factor of m², all from the paper's abstract.</p>
+    </div>
+
+    <figure class="chartcard">
+      <span class="schematic-tag">SCHEMATIC · illustrates the paper's qualitative claim, not measured data</span>
+      <svg viewBox="0 0 640 300" width="100%" role="img" aria-label="Schematic of the Muon speedup over SGD growing as noise concentrates">
+        <line class="axis" x1="70" y1="250" x2="610" y2="250"/>
+        <line class="axis" x1="70" y1="40" x2="70" y2="250"/>
+        <text class="ax" x="70" y="275">isotropic  χ=1</text>
+        <text class="ax" x="505" y="275">concentrated  χ≈m</text>
+        <text class="ax" x="20" y="165" transform="rotate(-90 20 165)">Muon speedup</text>
+        <!-- speedup grows m -> m^2 -->
+        <path class="muon" d="M70,205 C260,185 410,120 610,55"/>
+        <!-- sgd baseline flat at 1x -->
+        <path class="sgd" d="M70,230 L610,230"/>
+        <text class="lbl" x="430" y="80" fill="#0052ff">Muon: Θ(m) → Θ(m²)</text>
+        <text class="lbl" x="300" y="223" fill="#7c828a">SGD baseline (1×)</text>
+      </svg>
+      <figcaption>The advantage is not a constant. It scales with the smaller matrix dimension m and grows as the gradient noise concentrates into fewer directions.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">Why it lands in practice</p>
+    <h2>LLMs concentrate noise, CNNs do not</h2>
+    <p class="lead">The theory predicts exactly when Muon should help, and the experiments (CNNs and LLMs up to 7B parameters) line up with it.</p>
+    <ul class="clean">
+      <li><span class="m">LLM layers</span><span>strong spectral noise concentration, so χ(Σ) is large and Muon substantially accelerates pretraining.</span></li>
+      <li><span class="m">CNN layers</span><span>nearly isotropic noise, so χ(Σ) ≈ 1 and the gap between Muon and SGD largely vanishes.</span></li>
+    </ul>
+    <p>That is the real payoff: a single quantity, the spectral concentration of the gradient noise, tells you in advance whether switching to Muon is worth it for a given layer.</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">Provenance and limits</p>
+    <h2>What this edition stands behind</h2>
+    <div class="prov">
+      <p><b>Source.</b> <i>When and Why Muon Wins: A Complexity-Theoretic Separation from SGD</i>, Tao, Yu, Zou, Zhang, <a href="https://arxiv.org/abs/2611.41906" target="_blank" rel="noopener">arXiv:2611.41906</a>, cs.LG, submitted 30 Nov 2026. Every formula and figure here is quoted from that abstract.</p>
+      <p style="margin-bottom:0"><b>Virality signal.</b> This one is honest about its weaker evidence: the paper was featured in early-December 2026 arXiv AI trend digests and carried across several paper aggregators, but no single upvote or star count was confirmed, so none is claimed. <b>Not read:</b> the full theorem statements, assumption lists, iteration-complexity constants, and experimental tables. The speedup curve is a schematic of the paper's qualitative claim, not its data.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Produced by <b>The Viral Desk</b> pipeline on 9 Dec 2026: discover, score, read, verify, build.
+    <br><a class="back" href="council.html">← The plan behind this edition</a> &nbsp;·&nbsp; <a href="council-edition-01.html">Edition 01</a>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false}]});"></script>
+</body>
+</html>
