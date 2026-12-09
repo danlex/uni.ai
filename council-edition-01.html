@@ -22,6 +22,12 @@
     font-family:"Inter",-apple-system,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .topbar{background:#fff;border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+  .topbar img{height:42px;width:auto;display:block}
+  .topbar a{font-size:.82rem;font-weight:500;color:var(--text);text-decoration:none}
+  .topbar a:hover{color:var(--blue)}
+  @media(max-width:600px){.topbar img{height:34px}.topbar a{display:none}}
   a{color:var(--blue)}
   h1,h2,h3{font-family:"Inter",sans-serif;color:var(--ink);line-height:1.12;margin:0}
   code,.mono{font-family:var(--mono)}
@@ -90,6 +96,13 @@
 </style>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="wrap">
+    <img src="img/logo-fmi.png" alt="Facultatea de Matematică și Informatică, Universitatea din București" width="367" height="90">
+    <a href="council.html">AI Agent Council</a>
+  </div>
+</div>
 
 <header class="hero">
   <div class="wrap">
