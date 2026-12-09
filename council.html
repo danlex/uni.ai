@@ -42,44 +42,59 @@
   a{color:var(--blue);text-underline-offset:2px}
   h1,h2,h3{font-family:"Inter",sans-serif;line-height:1.1;margin:0;color:var(--ink)}
 
+  /* ---------- Brand bar (University of Bucharest · FMI) ---------- */
+  .topbar{background:#fff;border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+  .topbar img{height:42px;width:auto;display:block}
+  .topbar a{font-size:.82rem;font-weight:500;color:var(--text);text-decoration:none}
+  .topbar a:hover{color:var(--blue)}
+  @media(max-width:600px){.topbar img{height:34px}.topbar a{display:none}}
+
   /* ---------- Hero ---------- */
-  .masthead{background:var(--ink);color:#fff;padding:clamp(64px,10vw,104px) 0 clamp(56px,8vw,88px);position:relative;overflow:hidden}
+  .masthead{background:var(--ink);color:#fff;padding:clamp(56px,9vw,100px) 0 clamp(52px,8vw,88px);position:relative;overflow:hidden}
   .masthead .wrap{position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,6vw,68px);align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+
+  .eyebrow{font-weight:500;font-size:clamp(13px,1.5vw,15px);letter-spacing:0;color:var(--blue-soft);margin:0 0 20px}
   .nameplate{
     font-weight:600;
-    font-size:clamp(40px,8.5vw,80px);
+    font-size:clamp(42px,7.4vw,76px);
     letter-spacing:-.035em;
     line-height:1.0;
     margin:0;
   }
-  .nameplate .the{display:block;font-size:clamp(14px,1.6vw,16px);font-weight:500;letter-spacing:0;color:var(--on-dark-soft);margin-bottom:22px;font-family:"Inter"}
   .dek{
-    max-width:48ch;
-    margin:26px 0 0;
+    max-width:40ch;
+    margin:24px 0 0;
     font-weight:400;
     font-size:clamp(17px,2vw,20px);
     color:var(--on-dark-soft);
     line-height:1.5;
   }
   .edition{
-    margin-top:34px;
+    margin-top:32px;
     padding-top:18px;
     border-top:1px solid rgba(255,255,255,.14);
     display:flex;flex-wrap:wrap;gap:8px 28px;
     font-size:.82rem;font-weight:500;color:var(--on-dark-soft);
   }
   .edition b{color:#fff;font-weight:600}
-  .stamp{
-    position:absolute;top:0;right:0;
-    display:inline-flex;align-items:center;gap:9px;
-    border:1px solid rgba(255,255,255,.22);
-    border-radius:100px;
-    padding:8px 16px;color:#fff;background:rgba(255,255,255,.04);
-    line-height:1;
-  }
-  .stamp .big{font-weight:700;font-size:.78rem;letter-spacing:.02em;font-family:var(--mono)}
-  .stamp .sub{font-size:.7rem;color:var(--on-dark-soft);letter-spacing:.06em}
-  @media(max-width:640px){.stamp{position:static;display:inline-flex;margin-bottom:26px}}
+
+  /* the readout panel is the hero's point: this desk treats "viral" as a number */
+  .readout{background:var(--dark-elev);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:clamp(24px,3vw,30px)}
+  .readout h2{font-size:1.02rem;font-weight:600;color:#fff;letter-spacing:-.01em}
+  .readout .eq{margin:16px 0 20px;padding:12px;background:rgba(255,255,255,.03);border-radius:14px;color:#fff}
+  .readout .eq .katex-display{margin:0}
+  .readout .caption{font-size:.8rem;color:var(--on-dark-soft);margin:0 0 18px;line-height:1.5}
+  .signals{display:grid;gap:12px}
+  .sig{display:grid;grid-template-columns:5.6rem 1fr 2.2rem;align-items:center;gap:12px;font-size:.8rem}
+  .sig .nm{color:#d7dae0;font-weight:500}
+  .sig .bar{height:6px;background:rgba(255,255,255,.08);border-radius:100px;overflow:hidden}
+  .sig .bar i{display:block;height:100%;background:var(--blue);border-radius:100px}
+  .sig .w{font-family:var(--mono);color:var(--on-dark-soft);text-align:right;font-size:.76rem}
+  .readout-foot{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:.82rem;color:var(--on-dark-soft);line-height:1.55}
+  .readout-foot a{color:#fff;font-weight:500}
 
   /* ---------- Section scaffolding ---------- */
   section{padding:clamp(56px,9vw,96px) 0}
@@ -265,16 +280,41 @@
 <body>
 
 <!-- ======================= MASTHEAD ======================= -->
+<div class="topbar">
+  <div class="wrap">
+    <img src="img/logo-fmi.png" alt="Facultatea de Matematică și Informatică, Universitatea din București" width="367" height="90">
+    <a href="https://github.com/danlex/uni.ai">Code &amp; materials: github.com/danlex/uni.ai</a>
+  </div>
+</div>
+
 <header class="masthead">
   <div class="wrap">
-    <div class="stamp"><span class="big">ED. 01</span><span class="sub">PLAN, NOT BUILT</span></div>
-    <h1 class="nameplate"><span class="the">A newsroom of agents presents</span>The&nbsp;Viral&nbsp;Desk</h1>
-    <p class="dek">Six agents find the research paper everyone is talking about, then explain it to people who can handle the math.</p>
-    <div class="edition">
-      <span><b>Edition 01</b></span>
-      <span>Master's Seminar in Computer Science</span>
-      <span>Mathematics Faculty</span>
-      <span><b>Dec 2026</b></span>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">A newsroom of agents</p>
+        <h1 class="nameplate">The&nbsp;Viral&nbsp;Desk</h1>
+        <p class="dek">Six agents find the research paper everyone is arguing about, then explain it to people who can handle the math.</p>
+        <div class="edition">
+          <span><b>Master's seminar</b></span>
+          <span>Computer Science</span>
+          <span>Mathematics Faculty</span>
+          <span><b>Dec 2026</b></span>
+        </div>
+      </div>
+      <aside class="readout" aria-label="How the desk scores virality">
+        <h2>Virality score</h2>
+        <div class="eq">\[V=\sum_i w_i\,\hat s_i\]</div>
+        <p class="caption">Each signal is min&ndash;max normalized, then weighted. No single metric decides the lead.</p>
+        <div class="signals">
+          <div class="sig"><span class="nm">Buzz</span><span class="bar"><i style="width:100%"></i></span><span class="w">0.30</span></div>
+          <div class="sig"><span class="nm">Code</span><span class="bar"><i style="width:67%"></i></span><span class="w">0.20</span></div>
+          <div class="sig"><span class="nm">Altmetrics</span><span class="bar"><i style="width:50%"></i></span><span class="w">0.15</span></div>
+          <div class="sig"><span class="nm">Citations</span><span class="bar"><i style="width:50%"></i></span><span class="w">0.15</span></div>
+          <div class="sig"><span class="nm">Freshness</span><span class="bar"><i style="width:33%"></i></span><span class="w">0.10</span></div>
+          <div class="sig"><span class="nm">Fit</span><span class="bar"><i style="width:33%"></i></span><span class="w">0.10</span></div>
+        </div>
+        <p class="readout-foot">Two editions filed so far: <a href="council-edition-01.html">Freehand and the bitter lesson</a> and <a href="council-edition-02.html">Muon vs SGD</a>.</p>
+      </aside>
     </div>
   </div>
 </header>
